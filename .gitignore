@@ -1,0 +1,7 @@
+out/
+bin/
+data/
+*.class
+.project
+.classpath
+.settings/
