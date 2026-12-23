@@ -1,51 +1,132 @@
-# FixIt – Smart Complaint & Maintenance Management System
+# FixIt – Maintenance Complaint Management System
 
-A Core Java console application for submitting, assigning, tracking and resolving maintenance complaints in hostels, apartments, colleges or offices.
+A Java-based console application designed to manage and track maintenance complaints in colleges, hospitals, hostels, and residential environments.
+
+## About the Project
+
+FixIt is a menu-driven maintenance complaint management system that allows users to raise complaints and enables administrators to manage complaints and their progress.
+
+The application follows an organized package structure using Object-Oriented Programming principles and separates application models, business logic, data handling, and utility functions.
 
 ## Features
-- User registration and login
-- Admin and technician demo accounts
-- Submit complaints with category and priority
-- Track complaints and view complaint history
-- Admin assigns complaints to a technician
-- Technician updates status and resolution remarks
-- Summary report for complaint statuses
-- File-based persistence using `data/complaints.txt`
-- Layered design: model, service, repository and utility packages
 
-## Requirements
-- JDK 17 or later
-- Eclipse, IntelliJ IDEA or command line
+- User, Admin, and Technician roles.
+- Submit and manage maintenance complaints.
+- Assign complaint priorities.
+- Track complaint statuses.
+- Organize complaint-related operations.
+- Repository-based complaint management.
+- File-based complaint repository implementation.
 
-## Run in Eclipse
-1. Extract the ZIP.
-2. In Eclipse, choose **File → Import → Existing Projects into Workspace** (or create a Java project and copy the `src` folder).
-3. Ensure the project uses JDK 17 or later.
-4. Run `com.fixit.Main`.
+## Technologies Used
 
-## Run from command line
-From the `FixIt` project folder:
+- **Programming Language:** Java
+- **Concepts:** Object-Oriented Programming (OOP)
+- **Collections:** Java Collections Framework
+- **Data Handling:** Repository pattern and file-based repository
+- **Input Handling:** Scanner / Input Utility
+- **IDE:** Eclipse
 
-```bash
-javac -d out src/com/fixit/model/*.java src/com/fixit/repository/*.java src/com/fixit/service/*.java src/com/fixit/util/*.java src/com/fixit/Main.java
-java -cp out com.fixit.Main
+## Project Structure
+
+```text
+FixIt/
+├── src/
+│   ├── com.fixit/
+│   │   └── Main.java
+│   │
+│   ├── com.fixit.model/
+│   │   ├── Admin.java
+│   │   ├── Complaint.java
+│   │   ├── ComplaintStatus.java
+│   │   ├── Person.java
+│   │   ├── Priority.java
+│   │   ├── Technician.java
+│   │   └── User.java
+│   │
+│   ├── com.fixit.repository/
+│   │   ├── ComplaintRepository.java
+│   │   └── FileComplaintRepository.java
+│   │
+│   ├── com.fixit.service/
+│   │   └── ComplaintService.java
+│   │
+│   └── com.fixit.util/
+│       └── InputUtil.java
+│
+├── module-info.java
+└── README.md
 ```
 
-## Demo accounts
-- Admin: `admin@fixit.com` / `admin123`
-- Technician: `tech@fixit.com` / `tech123`
-- Register a user from the start menu to test user features.
+## Package Responsibilities
 
-## Data storage
-Complaints are saved in `data/complaints.txt` relative to the folder from which the program is launched. User accounts are currently kept in memory and reset when the application restarts; this is a learning-project limitation to improve in a future version.
+### 1. Main Package
+- `Main.java` – Entry point of the application and menu-driven interaction.
 
-## OOP concepts demonstrated
-- **Encapsulation:** private fields and controlled methods in model classes.
-- **Inheritance:** `User`, `Admin` and `Technician` extend abstract `Person`.
-- **Polymorphism:** overridden `showDashboard()` and `getRole()` methods.
-- **Abstraction:** abstract `Person` class and `ComplaintRepository` interface.
+### 2. Model Package
+Contains the classes representing application entities and their properties.
 
-## Architecture
-`Main (console UI) → ComplaintService (business rules) → ComplaintRepository (data access) → FileComplaintRepository (file storage)`
+- `Person.java` – Common parent class.
+- `User.java` – Represents a user.
+- `Admin.java` – Represents an administrator.
+- `Technician.java` – Represents a technician.
+- `Complaint.java` – Represents a maintenance complaint.
+- `ComplaintStatus.java` – Defines complaint status values.
+- `Priority.java` – Defines complaint priority levels.
 
-This is an educational starter project. Demo passwords are plain text and should not be used for a production application.
+### 3. Repository Package
+Responsible for complaint data access.
+
+- `ComplaintRepository.java` – Defines complaint repository operations.
+- `FileComplaintRepository.java` – Provides a file-based repository implementation.
+
+### 4. Service Package
+- `ComplaintService.java` – Handles complaint-related business operations.
+
+### 5. Utility Package
+- `InputUtil.java` – Handles reusable input-related operations.
+
+## Object-Oriented Programming Concepts
+
+| Concept | Implementation |
+|---|---|
+| Encapsulation | Private fields and controlled access through methods |
+| Inheritance | User, Admin, and Technician share the Person parent class |
+| Abstraction | Abstract classes or interfaces where implemented |
+| Polymorphism | Method overriding and interface-based implementations where implemented |
+
+## How to Run
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/FixIt-Maintenance-Management-System.git
+   ```
+
+2. Open Eclipse IDE.
+3. Import the project as an Existing Project into Workspace.
+4. Ensure the required JDK is configured.
+5. Open `Main.java`.
+6. Run as Java Application.
+
+## Learning Outcomes
+
+- Practical application of Core Java and OOP.
+- Understanding class relationships and inheritance.
+- Organizing Java applications using packages.
+- Separating business logic from data access.
+- Working with repository and service layers.
+- Understanding file-based data handling.
+
+## Future Enhancements
+
+- Database integration using MySQL and JDBC.
+- Graphical user interface.
+- Web-based complaint management.
+- Enhanced authentication and authorization.
+
+---
+
+**Developed by Abhishek**
+
+B.Tech – Artificial Intelligence and Data Science
